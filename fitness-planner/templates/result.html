@@ -1,0 +1,177 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow mb-4">
+            <div class="card-header bg-success text-white">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h2 class="mb-0">
+                        <i class="fas fa-chart-line"></i> Your Personalized Fitness Plan
+                    </h2>
+                    {% if cached %}
+                    <span class="badge bg-warning text-dark">
+                        <i class="fas fa-bolt"></i> From Cache
+                    </span>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="card-body">
+                {% if plan.error %}
+                    <div class="alert alert-danger">
+                        <h4><i class="fas fa-exclamation-triangle"></i> Error Generating Plan</h4>
+                        <p class="mb-0">{{ plan.error }}</p>
+                    </div>
+                {% else %}
+                    <!-- Success Alert -->
+                    <div class="alert alert-success alert-dismissible fade show">
+                        <h4><i class="fas fa-check-circle"></i> Plan Generated Successfully!</h4>
+                        <p class="mb-0">
+                            Your personalized workout and diet plan is ready. 
+                            {% if cached %}
+                            <strong>This plan was loaded from cache for faster access.</strong>
+                            {% endif %}
+                        </p>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+
+                    <!-- User Summary -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i class="fas fa-user"></i> Your Profile Summary</h5>
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <strong>Age:</strong> {{ user_data.age }}
+                                        </div>
+                                        <div class="col-md-3">
+                                            <strong>Goal:</strong> {{ user_data.goal | title }}
+                                        </div>
+                                        <div class="col-md-3">
+                                            <strong>Level:</strong> {{ user_data.fitness_level | title }}
+                                        </div>
+                                        <div class="col-md-3">
+                                            <strong>Diet:</strong> {{ user_data.diet_preference | title }}
+                                        </div>
+                                    </div>
+                                    {% if plan.generated_at %}
+                                    <div class="row mt-2">
+                                        <div class="col-12">
+                                            <small class="text-muted">
+                                                <i class="fas fa-clock"></i> Generated on: {{ plan.generated_at }}
+                                            </small>
+                                        </div>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Tabs -->
+                    <ul class="nav nav-tabs" id="planTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="workout-tab" data-bs-toggle="tab" data-bs-target="#workout" type="button" role="tab">
+                                <i class="fas fa-running"></i> Workout Plan
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="diet-tab" data-bs-toggle="tab" data-bs-target="#diet" type="button" role="tab">
+                                <i class="fas fa-utensils"></i> Diet Plan
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="recommendations-tab" data-bs-toggle="tab" data-bs-target="#recommendations" type="button" role="tab">
+                                <i class="fas fa-lightbulb"></i> Recommendations
+                            </button>
+                        </li>
+                    </ul>
+
+                    <!-- Tab Content -->
+                    <div class="tab-content p-3 border border-top-0 rounded-bottom" id="planTabsContent">
+                        
+                        <!-- Workout Plan Tab -->
+                        <div class="tab-pane fade show active" id="workout" role="tabpanel">
+                            {% if plan.workout_plan %}
+                                {{ render_section(plan.workout_plan, 'workout') }}
+                            {% elif plan.plan %}
+                                {{ render_text_sections(plan.plan) }}
+                            {% else %}
+                                {{ render_loading('workout') }}
+                            {% endif %}
+                        </div>
+
+                        <!-- Diet Plan Tab -->
+                        <div class="tab-pane fade" id="diet" role="tabpanel">
+                            {% if plan.diet_plan %}
+                                {{ render_section(plan.diet_plan, 'diet') }}
+                            {% elif plan.plan %}
+                                {{ render_text_sections(plan.plan) }}
+                            {% else %}
+                                {{ render_loading('diet') }}
+                            {% endif %}
+                        </div>
+
+                        <!-- Recommendations Tab -->
+                        <div class="tab-pane fade" id="recommendations" role="tabpanel">
+                            {% if plan.recommendations %}
+                                {{ render_section(plan.recommendations, 'tips') }}
+                            {% else %}
+                                {{ render_loading('recommendations') }}
+                            {% endif %}
+                        </div>
+                    </div>
+
+                {% endif %}
+
+                <!-- Action Buttons -->
+                <div class="text-center mt-4">
+                    <a href="/" class="btn btn-primary btn-lg">
+                        <i class="fas fa-arrow-left"></i> Create New Plan
+                    </a>
+                    <button class="btn btn-outline-success btn-lg" onclick="savePlan()">
+                        <i class="fas fa-download"></i> Save Plan
+                    </button>
+                    {% if not cached %}
+                    <button class="btn btn-warning btn-lg" onclick="refreshPlan()">
+                        <i class="fas fa-sync-alt"></i> Regenerate
+                    </button>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% macro render_loading(section) %}
+<div class="text-center py-5">
+    <div class="spinner-border text-primary mb-3" style="width: 3rem; height: 3rem;" role="status">
+        <span class="visually-hidden">Loading...</span>
+    </div>
+    <h5>Generating {{ section }} plan...</h5>
+    <p class="text-muted">This may take a few moments</p>
+    <div class="progress mt-3" style="height: 6px;">
+        <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 100%"></div>
+    </div>
+</div>
+{% endmacro %}
+
+{% macro render_section(content, section_type) %}
+    {% if content is string %}
+        <div class="plan-section {{ section_type }}-section">
+            {{ content | replace('\n', '<br>') | safe }}
+        </div>
+    {% else %}
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle"></i> Structured data will be displayed here when available.
+        </div>
+    {% endif %}
+{% endmacro %}
+
+{% macro render_text_sections(text_content) %}
+    <div class="plan-text-content">
+        {{ text_content | replace('\n', '<br>') | safe }}
+    </div>
+{% endmacro %}

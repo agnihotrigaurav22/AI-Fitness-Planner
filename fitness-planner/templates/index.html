@@ -1,0 +1,147 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h2 class="text-center mb-0">
+                    <i class="fas fa-heartbeat"></i> Personalized Fitness & Diet Planner
+                </h2>
+            </div>
+            <div class="card-body">
+                <p class="lead text-center">
+                    Get your custom workout and meal plan tailored to your goals, preferences, and budget!
+                </p>
+
+                <form id="fitnessForm" action="/generate-plan" method="POST">
+                    <div class="row">
+                        <!-- Personal Information -->
+                        <div class="col-md-6">
+                            <h4 class="border-bottom pb-2">Personal Info</h4>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Age *</label>
+                                <input type="number" class="form-control" name="age" required min="15" max="100">
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Gender *</label>
+                                <select class="form-select" name="gender" required>
+                                    <option value="">Select Gender</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Weight (kg) *</label>
+                                <input type="number" class="form-control" name="weight" required min="30" max="200" step="0.1">
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Height (cm) *</label>
+                                <input type="number" class="form-control" name="height" required min="100" max="250">
+                            </div>
+                        </div>
+
+                        <!-- Fitness Goals -->
+                        <div class="col-md-6">
+                            <h4 class="border-bottom pb-2">Fitness Goals</h4>
+
+                            <div class="mb-3">
+                                <label class="form-label">Fitness Level *</label>
+                                <select class="form-select" name="fitness_level" required>
+                                    <option value="">Select Level</option>
+                                    <option value="beginner">Beginner</option>
+                                    <option value="intermediate">Intermediate</option>
+                                    <option value="advanced">Advanced</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Primary Goal *</label>
+                                <select class="form-select" name="goal" required>
+                                    <option value="">Select Goal</option>
+                                    <option value="weight_loss">Weight Loss</option>
+                                    <option value="muscle_gain">Muscle Gain</option>
+                                    <option value="maintenance">Maintenance</option>
+                                    <option value="endurance">Endurance</option>
+                                    <option value="general_fitness">General Fitness</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Available Equipment</label>
+                                <select class="form-select" name="equipment">
+                                    <option value="none">No Equipment</option>
+                                    <option value="basic">Basic (Dumbbells, Resistance Bands)</option>
+                                    <option value="full_gym">Full Gym Access</option>
+                                    <option value="home_gym">Home Gym</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Daily Time Available (minutes)</label>
+                                <input type="number" class="form-control" name="time" min="15" max="180" value="45">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Diet Preferences -->
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <h4 class="border-bottom pb-2">Diet & Preferences</h4>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label class="form-label">Dietary Preference</label>
+                                <select class="form-select" name="diet_preference">
+                                    <option value="no_restriction">No Restrictions</option>
+                                    <option value="vegetarian">Vegetarian</option>
+                                    <option value="vegan">Vegan</option>
+                                    <option value="keto">Keto</option>
+                                    <option value="gluten_free">Gluten-Free</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label class="form-label">Monthly Food Budget</label>
+                                <select class="form-select" name="budget">
+                                    <option value="low">Low Budget</option>
+                                    <option value="medium">Medium Budget</option>
+                                    <option value="high">High Budget</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label class="form-label">Cultural Food Preferences</label>
+                                <input type="text" class="form-control" name="cultural_food" placeholder="e.g., Indian, Mediterranean, Asian...">
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="mb-3">
+                                <label class="form-label">Food Allergies or Restrictions</label>
+                                <textarea class="form-control" name="allergies" rows="2" placeholder="List any food allergies or restrictions..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-magic"></i> Generate My Plan
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
