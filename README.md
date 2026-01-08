@@ -1,61 +1,115 @@
-A smart web application that generates personalized workout routines and diet plans using Google's Gemini AI, considering individual preferences, cultural food habits, budget constraints, and available resources.
+# 🧠 AI Fitness & Diet Planner  
+**Smart Personalized Workout & Nutrition Planning using Gemini AI**
 
-✨ Features
-🎯 Personalization
-AI-Powered Plans: Generate customized fitness and diet plans using Gemini AI
+A smart web application that generates **personalized workout routines and diet plans** using **:contentReference[oaicite:0]{index=0} Gemini AI**, tailored to individual preferences, cultural food habits, budget constraints, and available resources.
 
-Individual Consideration: Age, gender, fitness level, goals, and preferences
+---
 
-Cultural Adaptation: Respects cultural food habits and dietary restrictions
+## ✨ Key Highlights
 
-Budget-Friendly: Creates plans based on your budget constraints
+- 🤖 **AI-powered personalization**
+- 🥗 **Culturally adaptive diet plans**
+- 💰 **Budget-conscious recommendations**
+- ⏱️ **Time & resource optimized workouts**
+- 📱 **Fully responsive & fast**
 
-💪 Workout Features
-Personalized exercise routines
+---
 
-Equipment-based workouts (home/gym/no equipment)
+## 🎯 Personalization Features
 
-Time-optimized sessions (15-180 minutes)
+- **AI-Powered Plans**  
+  Uses Gemini AI to generate intelligent workout and diet plans.
 
-Progressive difficulty levels
+- **Individual Consideration**  
+  Plans are customized based on:
+  - Age  
+  - Gender  
+  - Fitness level  
+  - Health goals  
+  - Personal preferences  
 
-Exercise tracking and completion markers
+- **Cultural Adaptation**  
+  Food recommendations respect:
+  - Cultural food habits  
+  - Vegetarian / non-vegetarian preferences  
+  - Religious or personal dietary restrictions  
 
-🍎 Diet Planning
-7-day personalized meal plans
+- **Budget-Friendly Planning**  
+  Diet plans are created within user-defined budget limits using locally available ingredients.
 
-Cultural food preference integration
+---
 
-Allergy and dietary restriction consideration
+## 💪 Workout Planning Features
 
-Budget-conscious ingredient selection
+- 🏋️ Personalized exercise routines  
+- 🏠 Equipment-based plans:
+  - Home workouts  
+  - Gym workouts  
+  - No-equipment workouts  
+- ⏳ Time-optimized sessions:
+  - 15 to 180 minutes  
+- 📈 Progressive difficulty levels  
+- ✅ Exercise tracking & completion markers  
 
-Recipe suggestions and nutritional info
+---
 
-🚀 Performance Optimizations
-Smart Caching: Plans cached for faster access
+## 🍎 Diet Planning Features
 
-Quick Preview: Immediate basic plans while AI generates details
+- 📅 7-day personalized meal plans  
+- 🌍 Cultural food preference integration  
+- ⚠️ Allergy & dietary restriction handling  
+- 💸 Budget-conscious ingredient selection  
+- 📖 Recipe suggestions with basic nutritional insights  
 
-Async Processing: Background generation with real-time updates
+---
 
-Responsive Design: Works perfectly on all devices
+## 🚀 Performance & UX Optimizations
 
-🛠️ Tech Stack
-Backend:-
-Python with Flask web framework
+- ⚡ **Smart Caching**  
+  Previously generated plans are cached for faster access.
 
-Google Gemini AI for intelligent plan generation
+- 👀 **Quick Preview Mode**  
+  Users instantly receive a basic plan while detailed AI responses are generated.
 
-Caching System for improved performance
+- 🔄 **Asynchronous Processing**  
+  Background AI generation with real-time UI updates.
 
-RESTful API design
+- 📱 **Responsive Design**  
+  Seamless experience across mobile, tablet, and desktop devices.
 
-Frontend:-
-HTML5 with Jinja2 templating
+---
 
-Bootstrap 5 for responsive UI
+## 🛠️ Tech Stack
 
-Custom CSS with modern animations
+### Backend
+- 🐍 **Python**
+- 🌐 **Flask** – Lightweight web framework
+- 🤖 **Google Gemini AI** – Intelligent plan generation
+- ⚡ **Caching System** – Performance optimization
+- 🔌 **RESTful API architecture**
 
-Vanilla JavaScript for interactivity
+### Frontend
+- 🧱 **HTML5** with **Jinja2** templating
+- 🎨 **Bootstrap 5** for responsive UI
+- ✨ **Custom CSS** with modern animations
+- ⚙️ **Vanilla JavaScript** for interactivity
+
+---
+
+## 📌 Use Cases
+
+- Beginners starting a fitness journey  
+- Students or professionals with limited budgets  
+- Users with cultural or dietary restrictions  
+- Home workout enthusiasts  
+- Time-constrained individuals  
+
+---
+
+## 🔮 Future Enhancements
+
+- 📊 Progress analytics dashboard  
+- 🔔 Workout & meal reminders  
+- 📱 Mobile app version  
+- 🧠 User feedback-based AI refinement  
+- 🥑 Advanced nutrition breakdown  
