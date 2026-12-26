@@ -96,6 +96,26 @@ A smart web application that generates **personalized workout routines and diet 
 
 ---
 
+## ⚙️ Run It Locally
+
+1. Install the requirements:
+   ```bash
+   cd fitness-planner
+   pip install -r requirements.txt
+   ```
+2. Get your own key from [Google AI Studio](https://aistudio.google.com/apikey), then copy the example file and put the key in it:
+   ```bash
+   cp .env.example .env
+   ```
+3. Start the app:
+   ```bash
+   python app.py
+   ```
+
+Never commit `.env`. It is ignored by Git.
+
+---
+
 ## 📌 Use Cases
 
 - Beginners starting a fitness journey  
