@@ -46,13 +46,13 @@
                                             <strong>Age:</strong> {{ user_data.age }}
                                         </div>
                                         <div class="col-md-3">
-                                            <strong>Goal:</strong> {{ user_data.goal | title }}
+                                            <strong>Goal:</strong> {{ user_data.goal | replace('_', ' ') | title }}
                                         </div>
                                         <div class="col-md-3">
                                             <strong>Level:</strong> {{ user_data.fitness_level | title }}
                                         </div>
                                         <div class="col-md-3">
-                                            <strong>Diet:</strong> {{ user_data.diet_preference | title }}
+                                            <strong>Diet:</strong> {{ user_data.diet_preference | replace('_', ' ') | title }}
                                         </div>
                                     </div>
                                     {% if plan.generated_at %}
@@ -133,10 +133,16 @@
                     <button class="btn btn-outline-success btn-lg" onclick="savePlan()">
                         <i class="fas fa-download"></i> Save Plan
                     </button>
-                    {% if not cached %}
+                    {% if user_data %}
                     <button class="btn btn-warning btn-lg" onclick="refreshPlan()">
                         <i class="fas fa-sync-alt"></i> Regenerate
                     </button>
+                    <form id="regenerateForm" action="/generate-plan" method="POST" hidden>
+                        {% for name, value in user_data.items() %}
+                        <input type="hidden" name="{{ name }}" value="{{ value }}">
+                        {% endfor %}
+                        <input type="hidden" name="refresh" value="1">
+                    </form>
                     {% endif %}
                 </div>
             </div>
@@ -161,7 +167,7 @@
 {% macro render_section(content, section_type) %}
     {% if content is string %}
         <div class="plan-section {{ section_type }}-section">
-            {{ content | replace('\n', '<br>') | safe }}
+            {{ content | e | replace('\n', '<br>' | safe) }}
         </div>
     {% else %}
         <div class="alert alert-info">
@@ -172,6 +178,6 @@
 
 {% macro render_text_sections(text_content) %}
     <div class="plan-text-content">
-        {{ text_content | replace('\n', '<br>') | safe }}
+        {{ text_content | e | replace('\n', '<br>' | safe) }}
     </div>
 {% endmacro %}

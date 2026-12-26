@@ -4,7 +4,18 @@ let currentCacheKey = null;
 
 // Save plan functionality
 function savePlan() {
-    const planContent = document.querySelector('.tab-content').innerText;
+    const panes = document.querySelectorAll('.tab-pane');
+    if (!panes.length) {
+        showAlert('There is no plan to save yet.', 'warning');
+        return;
+    }
+    // All three tabs, not only the open one
+    const planContent = Array.from(panes).map(pane => {
+        const title = document.querySelector(`[data-bs-target="#${pane.id}"]`).textContent.trim();
+        const copy = pane.cloneNode(true);
+        copy.querySelectorAll('br').forEach(br => br.replaceWith('\n'));
+        return title.toUpperCase() + '\n\n' + copy.textContent.trim();
+    }).join('\n\n\n');
     const blob = new Blob([planContent], { type: 'text/plain' });
     const url = window.URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -21,9 +32,8 @@ function savePlan() {
 // Refresh plan
 function refreshPlan() {
     showAlert('Regenerating your plan...', 'info');
-    setTimeout(() => {
-        window.location.reload();
-    }, 1000);
+    // Sends the same details again and asks for a new plan instead of the saved one
+    document.getElementById('regenerateForm').submit();
 }
 
 // Async plan generation
@@ -128,7 +138,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     
     // Add real-time validation
-    const inputs = form.querySelectorAll('input[required], select[required]');
+    const inputs = !form ? [] : form.querySelectorAll('input[required], select[required]');
     inputs.forEach(input => {
         input.addEventListener('change', function() {
             if (this.value.trim()) {
@@ -152,7 +162,7 @@ function showAlert(message, type) {
     existingAlerts.forEach(alert => alert.remove());
     
     const alertDiv = document.createElement('div');
-    alertDiv.className = `alert alert-${type} alert-dismissible fade show alert-position-fixed`;
+    alertDiv.className = `alert alert-${type === 'error' ? 'danger' : type} alert-dismissible fade show alert-position-fixed`;
     alertDiv.style.cssText = `
         position: fixed;
         top: 20px;

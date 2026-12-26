@@ -1,7 +1,15 @@
 # 🧠 AI Fitness & Diet Planner  
 **Smart Personalized Workout & Nutrition Planning using Gemini AI**
 
-A smart web application that generates **personalized workout routines and diet plans** using **:contentReference[oaicite:0]{index=0} Gemini AI**, tailored to individual preferences, cultural food habits, budget constraints, and available resources.
+A smart web application that generates **personalized workout routines and diet plans** using **Google Gemini AI**, tailored to individual preferences, cultural food habits, budget constraints, and available resources.
+
+---
+
+**Live demo:** https://fitness-planner-gaurav.vercel.app
+
+Each visitor can make 5 plans a day.
+
+![The planner form](docs/home.jpg)
 
 ---
 
